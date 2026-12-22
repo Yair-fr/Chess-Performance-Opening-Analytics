@@ -35,5 +35,8 @@ top = games.assign(white=games.winner.eq("white") * 100).groupby("opening_name")
     games=("id", "size"), white_win=("white", "mean"), turns=("turns", "mean"))
 print(top.sort_values("games", ascending=False).head(6).round(2))
 
+# the dashboard footer says the leader changes when each game counts once
+print("most played, each game counted once:", games.drop_duplicates("id").opening_name.value_counts().head(2).to_dict())
+
 if not same:
     sys.exit("index.html does not match games.csv")

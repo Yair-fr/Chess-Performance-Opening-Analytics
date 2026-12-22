@@ -20342,7 +20342,7 @@ function table(){
     :st.name?`White Wins ${s} of Games in ${f.k}`
     :`White Wins ${p<LOW?'Only ':''}${s} in the Most Played Line, ${f.k}`;
   $('t4').title=$('t4').textContent;
-  $('s4').textContent=`Top ${rows.length} openings by games. ${st.status==='draw'?'No winner in drawn games.':'White win %: ▲ >50% | ● 45–50% | ▼ <45%'}`;
+  $('s4').textContent=`Top ${rows.length} openings by games, repeats included. ${st.status==='draw'?'No winner in drawn games.':'White win %: ▲ >50% | ● 45–50% | ▼ <45%'}`;
   $('tb').innerHTML=`<table><colgroup><col><col style="width:110px"><col style="width:96px"><col style="width:80px"></colgroup><thead><tr><th scope="col">Opening Name</th><th scope="col">Games</th><th scope="col">White Win %</th><th scope="col">Avg Turns</th></tr></thead><tbody>${rows.map(r=>{const v=st.status==='draw'?EVEN:100*r.w/r.n;return `<tr class="${r.k===st.name?'sel':''}"><td title="${esc(r.k)}">${esc(r.k)}</td><td><div class="cell"><i style="width:calc((100% - 38px)*${r.n/rows[0].n})"></i><span>${int(r.n)}</span></div></td><td class="rate">${st.status==='draw'?'':`<i class="${tone(v)}">${mark(v)||'● '}</i>`}${pct(r.w,r.n)}</td><td>${dec(r.t/r.n)}</td></tr>`}).join('')}</tbody></table>`;
 }
 
@@ -20387,7 +20387,10 @@ document.addEventListener('pointermove',e=>{
 });
 document.addEventListener('pointerleave',()=>$('tip').style.display='none');
 addEventListener('resize',fit);
-$('src').textContent=`Data: Kaggle Lichess Chess Games (n = ${int(games.length)}) | Colorblind-safe palette | Hover or click bars to explore`;
+// some games are listed twice in the csv, and counting each one once changes the most played opening
+const once=[...new Map(games.map(g=>[g.id,g])).values()],openings=group(once,'name'),was=group(games,'name')[0];
+const note=once.length===games.length?'':`${int(games.length-once.length)} rows repeat a game`+(openings[0].k===was.k?'':`; counted once each, ${openings[0].k} leads ${was.k}, ${int(openings[0].n)} to ${int(openings.find(r=>r.k===was.k).n)}`)+' | ';
+$('src').textContent=`Data: Kaggle Lichess Chess Games (n = ${int(games.length)}) | ${note}Colorblind-safe palette | Hover or click bars to explore`;
 render();fit();
 }
 </script></body></html>
