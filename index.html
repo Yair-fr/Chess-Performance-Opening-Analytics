@@ -20321,7 +20321,8 @@ function tiers(){
   const top=Math.max(60,...held.flatMap(o=>[100*o.white/o.n,100*o.black/o.n])),Y=p=>h-B-p/top*(h-T-B),mid=Y(EVEN);
   const column=(x,p,color)=>`<rect class="colm" x="${x-bar/2}" y="${Y(p)}" width="${bar}" height="${Y(0)-Y(p)}" fill="${color}"/>`;
   // under 50% the label goes inside the column, so the dashed line never crosses it
-  const label=(x,p,text,ink)=>{const inside=p<EVEN&&Y(0)-Y(p)>18;return `<text class="bold val" x="${x}" y="${Y(p)+(inside?14:-5)}" text-anchor="middle"${inside?` style="fill:${ink}"`:''}>${text}</text>`};
+  // a rate that rounds to 50.0% sits above the line too, a bit higher so the two don't touch
+  const label=(x,p,text,ink)=>{const even=text==='50.0%',inside=!even&&p<EVEN&&Y(0)-Y(p)>18;return `<text class="bold val" x="${x}" y="${even?Math.min(Y(p),mid)-8:Y(p)+(inside?14:-5)}" text-anchor="middle"${inside?` style="fill:${ink}"`:''}>${text}</text>`};
   const gap=worst&&100*share(worst)-EVEN,low=held.length>1&&gap<-0.005?worst:null;
   svg.innerHTML=`<rect x="0" y="3" width="9" height="9" fill="#2563EB"/><text x="14" y="12">White Win %</text><rect x="96" y="3" width="9" height="9" fill="#9CA3AF"/><text x="110" y="12">Black Win %</text>
     <path d="M${L} ${Y(0)}H${w-R}" stroke="#9CA3AF"/><text class="soft" x="${L-5}" y="${Y(0)+4}" text-anchor="end">0%</text>`

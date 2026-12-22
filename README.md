@@ -31,7 +31,7 @@ Pick a game type, an ending or a rating range at the top, and everything on the 
 
 The games come from the [Lichess Chess Games dataset on Kaggle](https://www.kaggle.com/datasets/datasnaek/chess): 20,058 rows and 16 columns. Three things are worth knowing before you compare numbers.
 
-- 429 rows are exact duplicates. I kept them so the totals match the original file.
+- 945 rows repeat a game that is already in the file: 429 are exact copies, and in the other 516 only the date and `TRUE`/`True` are written differently. I kept them so the totals match the original file. Without them there are 19,113 games and White's win rate is 49.94%, almost the same. The top of the table does change: the Sicilian Defense (349 games) passes Van't Kruijs Opening (342).
 - 950 games have no winner, but only 906 are marked as a draw. The other 44 ran out of time and were scored as draws.
 - A game's rating is the average of the two players' ratings.
 
