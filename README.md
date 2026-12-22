@@ -35,6 +35,18 @@ The games come from the [Lichess Chess Games dataset on Kaggle](https://www.kagg
 - 950 games have no winner, but only 906 are marked as a draw. The other 44 ran out of time and were scored as draws.
 - A game's rating is the average of the two players' ratings.
 
+## Search the checked rows
+
+A script compared the first 300 rows of `games.csv` with what the dashboard read, one by one. All 300 match.
+
+### [Open the live search](https://yair-fr.github.io/Chess-Performance-Opening-Analytics/search.html)
+
+Type a few words and the table filters as you type. Or start from one of these:
+
+[Sicilian](https://yair-fr.github.io/Chess-Performance-Opening-Analytics/search.html?q=sicilian) | [White wins by mate](https://yair-fr.github.io/Chess-Performance-Opening-Analytics/search.html?q=white+mate) | [Expert games](https://yair-fr.github.io/Chess-Performance-Opening-Analytics/search.html?q=expert) | [Timeouts](https://yair-fr.github.io/Chess-Performance-Opening-Analytics/search.html?q=outoftime)
+
+A README can't run a search itself, so it opens on its own page. The full table is in [first_300_rows_check.csv](first_300_rows_check.csv).
+
 ## Run it yourself
 
 The easiest way is the [live page](https://yair-fr.github.io/Chess-Performance-Opening-Analytics/). You can also download `index.html` and open it in a browser. The data is inside the file, so there's nothing to install.
@@ -53,6 +65,8 @@ python verify.py
 | `index.html` | The dashboard, plain HTML, CSS and JavaScript ([view it live](https://yair-fr.github.io/Chess-Performance-Opening-Analytics/)) |
 | `games.csv` | The original data |
 | `verify.py` | Recalculates the main numbers from the CSV |
+| `first_300_rows_check.csv` | The first 300 rows, CSV value next to dashboard value |
+| `search.html` | Live search over those 300 rows |
 | `prompts.md` | The main prompts I gave Claude |
 | `layout_sketch.png` | The planned layout |
 | `images/` | Screenshots for this page |
